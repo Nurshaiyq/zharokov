@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Құпиялы поэма: Қырда туған құрыш</title>
+<link href="https://fonts.googleapis.com/css2?family=PT+Serif:wght@400;700&family=PT+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0f12;--p1:#262a30;--p2:#15181c;--line:#3b424b;--ink:#e9eaec;--mut:#9aa1ab;--gold:#d6a84a;--ember:#ff7a2f;--steel:#8fa3b8;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;color:var(--ink);font:17px/1.6 "PT Sans",Arial,sans-serif;background:repeating-linear-gradient(90deg,rgba(255,255,255,.018) 0 1px,transparent 1px 4px),radial-gradient(circle at 20% 0,#1b2027,var(--bg) 60%)}
+h1,h2,h3{font-family:"PT Serif",Georgia,serif;margin:0;line-height:1.15;letter-spacing:.02em}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;display:flex;gap:4px;padding:10px 14px;background:rgba(13,15,18,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);overflow-x:auto}
+nav a{color:var(--ink);text-decoration:none;padding:7px 14px;border-radius:6px;white-space:nowrap;text-transform:uppercase;font-size:14px;letter-spacing:.08em;transition:.25s}
+nav a:hover{background:var(--p1);color:var(--gold)}
+.hero{position:relative;text-align:center;padding:110px 18px 100px;overflow:hidden;border-bottom:3px solid var(--gold)}
+.hero:before{content:"";position:absolute;inset:auto -10% -40% -10%;height:90%;background:radial-gradient(ellipse at center,rgba(255,122,47,.5),transparent 65%);animation:glow 4s ease-in-out infinite}
+@keyframes glow{50%{opacity:.45;transform:scale(1.08)}}
+.hero>*{position:relative}
+.hero small{color:var(--gold);letter-spacing:.35em;font-size:14px}
+.hero h1{font-size:clamp(36px,9vw,92px);margin:16px 0;background:linear-gradient(180deg,#fff,#8fa3b8 55%,#4d5a68);-webkit-background-clip:text;background-clip:text;color:transparent;text-transform:uppercase}
+.hero p{max-width:640px;margin:0 auto 30px;color:var(--mut)}
+section{max-width:1000px;margin:0 auto;padding:64px 18px}
+section>h2{font-size:clamp(24px,4vw,34px);text-transform:uppercase;color:var(--gold);margin-bottom:22px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.lead{color:var(--mut);margin:0 0 14px}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s}.rv.in{opacity:1;transform:none}
+.panel,.frame{background:linear-gradient(145deg,var(--p1),var(--p2));border:1px solid var(--line);border-radius:12px;box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 12px 30px rgba(0,0,0,.45)}
+.frame{aspect-ratio:16/9;overflow:hidden;display:flex;align-items:center;justify-content:center;text-align:center}
+.frame.pdf{aspect-ratio:auto;height:min(78vh,640px)}
+.frame iframe,.frame video{width:100%;height:100%;border:0;background:#000}
+.empty{padding:20px;cursor:pointer;color:var(--mut)}
+.empty b{display:block;color:var(--gold);font:700 clamp(18px,3vw,26px) "PT Serif",serif;letter-spacing:.08em;margin:8px 0}
+.empty span{font-size:42px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+input[type=text],.inp{flex:1;min-width:180px;background:var(--p2);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:10px 14px;font:inherit}
+.btn{display:inline-block;text-decoration:none;background:linear-gradient(180deg,#e8bb5c,#b98a2e);color:#1a1405;border:0;border-radius:8px;padding:11px 22px;font:inherit;cursor:pointer;letter-spacing:.06em;text-transform:uppercase;transition:.2s}
+.btn:hover{filter:brightness(1.1);transform:translateY(-1px)}
+.btn.alt{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.cap{min-height:70px;padding:14px 16px;margin-top:12px;border-left:4px solid var(--ember);background:var(--p2);border-radius:6px;outline:none}
+.cap:empty:before{content:attr(data-ph);color:var(--mut)}
+.panel{padding:26px}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-bottom:14px}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--ember),var(--gold));transition:width .4s}
+.meta{color:var(--mut);font-size:15px;margin-bottom:8px}
+.q{font:700 1.25em "PT Serif",Georgia,serif;margin:6px 0 16px}
+.opt{display:block;width:100%;text-align:left;background:var(--p2);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:12px 16px;margin-bottom:9px;font:inherit;cursor:pointer;transition:.2s}
+.opt:hover:not(:disabled){border-color:var(--gold);transform:translateX(4px)}
+.opt.ok{background:#245c3a;border-color:#3fa066}.opt.bad{background:#6b2a24;border-color:#c0473b;opacity:.8}
+.why{margin:12px 0;padding:10px 14px;border-left:4px solid var(--steel);background:var(--p2);border-radius:6px;animation:fade .4s}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}}
+.big{font:700 56px "PT Serif",serif;color:var(--gold);margin:6px 0}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.tab{background:var(--p2);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:8px 14px;font:inherit;cursor:pointer}
+.tab.on{border-color:var(--gold);color:var(--gold)}.tab:disabled{opacity:.4;cursor:not-allowed}
+.score{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;color:var(--gold);margin-bottom:14px;letter-spacing:.05em}
+.panel .btn{margin:6px 8px 0 0}
+footer{text-align:center;color:var(--mut);padding:30px 16px 40px;border-top:1px solid var(--line)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<nav><a href="#top">Басты бет</a><a href="#video">Видео</a><a href="#pres">Презентация</a><a href="#test">Тест</a><a href="#quest">Квест</a></nav>
+
+<header class="hero" id="top">
+  <small>ҚҰПИЯЛЫ ПОЭМА · Т. ЖАРОКОВ</small>
+  <h1>Қырда туған құрыш</h1>
+  <p>Далада туған болат пен оны құятын адамдар туралы жыр. Видео көр, презентация оқы, білімінді сына және құпияны аш!</p>
+  <a class="btn" href="#video">Бастау</a>
+</header>
+
+<section id="video">
+  <h2 class="rv">1 · Видео таныстырылым</h2>
+  <div class="frame rv" id="vbox"></div>
+  <div class="row rv">
+    <input type="text" id="vurl" placeholder="YouTube сілтемесін осында қой">
+    <button class="btn" id="vadd">Қосу</button>
+    <button class="btn alt" id="vpick">MP4 таңдау</button>
+    <button class="btn alt" id="vdel">Өшіру</button>
+    <input type="file" id="vf" accept="video/*" hidden>
+  </div>
+  <div class="cap rv" id="vcap" contenteditable="true" data-ph="Видеоға қысқаша сипаттаманы осында жаз..."></div>
+</section>
+
+<section id="pres">
+  <h2 class="rv">2 · Презентация</h2>
+  <p class="lead rv">Canva-дан PDF ретінде жүктеп алған презентацияңды осында қос.</p>
+  <div class="frame pdf rv" id="pbox"></div>
+  <div class="row rv">
+    <button class="btn" id="ppick">PDF таңдау</button>
+    <button class="btn alt" id="pdel">Өшіру</button>
+    <a class="btn alt" id="popen" href="#" target="_blank" rel="noopener" hidden>Жаңа терезеде ашу</a>
+    <input type="file" id="pf" accept="application/pdf" hidden>
+  </div>
+</section>
+
+<section id="test">
+  <h2 class="rv">3 · Білімді тексеру тесті</h2>
+  <div class="panel rv" id="tbody"></div>
+</section>
+
+<section id="quest">
+  <h2 class="rv">4 · Әдеби квест — «Құпияны аш!»</h2>
+  <p class="lead rv">5 деңгейден өтіп, жасырын сөзді құрастыр. Әр деңгей алдыңғысы өткенде ашылады. Прогресс сақталады.</p>
+  <div class="tabs" id="qtabs"></div>
+  <div class="panel rv"><div class="score"><span id="qscore"></span></div><div id="qbody"></div></div>
+</section>
+
+<footer>Әдебиеттен мектеп жобасы · Т. Жароков, «Қырда туған құрыш»</footer>
+
+<script>
+/* ============ ӨЗГЕРТУ ОРНЫ (мұнда өзгертуге болады) ============ */
+var VIDEO_URL = "";   // YouTube сілтемесі немесе "video.mp4"
+var PDF_URL = "";     // мысалы "presentation.pdf"
+
+/* ТЕСТ: бірінші жауап — ДҰРЫС, қалғандары қате (сайт өзі араластырады) */
+var TEST = [
+ {q:"«Қырда туған құрыш» поэмасының авторы кім?", o:["Тайыр Жароков","Абай Құнанбаев","Мұхтар Әуезов","Мағжан Жұмабаев"], w:"Поэманы қазақ ақыны Тайыр Жароков жазған."},
+ {q:"«Қырда туған құрыш» атауы қалай аударылады?", o:["Далада туған болат","Даладағы темір жол","Дала желі туралы ән","Дала үстіндегі от"], w:"Құрыш — болат, қыр — дала."},
+ {q:"Поэма қай қалаға арналған?", o:["Теміртау","Алматы","Ақтөбе","Семей"], w:"Поэма металлургтер қаласы Теміртауға арналған."},
+ {q:"Поэма арналған металлургия орталығын қалай атайды?", o:["Қазақстан Магниткасы","Қазақстан Донбасы","Дала Оралы","Сібір Норильскісі"], w:"Теміртауды Қазақстан Магниткасы деп атайды."},
+ {q:"Поэма қай жылдары жарық көрді?", o:["1954, 1955, 1956","1934, 1935, 1937","1962, 1963, 1965","1940, 1949, 1958"], w:"Поэма 1954, 1955 және 1956 жылдары басылып шықты."},
+ {q:"Мына шығармалардың қайсысын Т. Жароков жазған?", o:["«Мотор жыры»","«Абай жолы»","«Қыз Жібек»","«Қозы Көрпеш — Баян сұлу»"], w:"«Мотор жыры» — Жароковтың шығармасы."},
+ {q:"Мына шығармалардың қайсысы 1958 жылы жазылған?", o:["«Құмдағы дауыл»","«Нарын»","«Тастағы жазу»","«Күн тіл қатты»"], w:"«Құмдағы дауыл» — 1958 жыл."},
+ {q:"Поэма қай әдеби текке жатады?", o:["Лиро-эпос","Драма","Публицистика","Көркем проза"], w:"Поэмада оқиға (эпос) пен автордың сезімі (лирика) қатар өріледі."},
+ {q:"Соғыс жылдары Жароков кім туралы поэма жазды?", o:["Зоя Космодемьянская туралы","Мәншүк Мәметова туралы","Әлия Молдағұлова туралы","Анна Каренина туралы"], w:"Жароков партизан қыз Зоя Космодемьянскаяға арналған поэма жазған."},
+ {q:"Мына шығармалардың қайсысы 1949 жылы жазылған?", o:["«Жапанды орман жаңғыртты»","«Мұз тұтқыны»","«Нарын»","«Күн тіл қатты»"], w:"«Жапанды орман жаңғыртты» — 1949 жыл. Қалған үшеуі 1930-жылдардың шығармалары."}
+];
+
+/* КВЕСТ: t="mcq" (бірінші жауап дұрыс), t="order" (items — дұрыс реті), t="text" (a — қабылданатын жауаптар, кіші әріппен) */
+var QUEST = [
+ {n:"1-деңгей: АВТОРДЫ ТАНЫ", k:"Қ", tasks:[
+  {t:"mcq", q:"«Қырда туған құрыш» поэмасының авторы кім?", o:["Тайыр Жароков","Абай Құнанбаев","Мұхтар Әуезов","Мағжан Жұмабаев"], w:"Поэманы Тайыр Жароков жазған.", h:"Ол әлеуметтік-саяси лириканың шебері болған қазақ ақыны."},
+  {t:"mcq", q:"Мына шығармалардың қайсысы Жароковқа тиесілі?", o:["«Мотор жыры»","«Абай жолы»","«Қыз Жібек»","«Қобыланды батыр»"], w:"«Мотор жыры» — Жароковтың шығармасы.", h:"Атауында техникаға қатысты сөз бар."},
+  {t:"mcq", q:"Жароков қай салада ерекше шебер?", o:["Әлеуметтік-саяси лирикада","Тарихи романда","Драмада","Ертегіде"], w:"Ол әлеуметтік-саяси лириканың шебері әрі эпик ақын.", h:"Ол қоғам мен саясат тақырыбына көп жазған."}]},
+ {n:"2-деңгей: ПОЭМАНЫҢ ҚҰПИЯСЫ", k:"Ұ", tasks:[
+  {t:"mcq", q:"Поэма қай қалаға арналған?", o:["Теміртау","Алматы","Ақтөбе","Семей"], w:"Поэма Теміртауға, яғни Қазақстан Магниткасына арналған.", h:"Бұл қала Қарағанды облысында."},
+  {t:"mcq", q:"Атаудағы «құрыш» сөзі нені білдіреді?", o:["Болатты","Көмірді","Алтынды","Мысты"], w:"Құрыш — болат.", h:"Темірден де мықты металл."},
+  {t:"mcq", q:"Поэманың негізгі тақырыбы қандай?", o:["Қазақстан Магниткасы — Теміртау және құрыш өндіретін адамдар","Ғарышқа алғаш ұшқан адам","Теңіздегі балықшылар өмірі","Ежелгі хандар арасындағы шайқас"], w:"Поэма Қазақстан Магниткасы — Теміртауға, яғни құрыш пен металлургтер еңбегіне арналған.", h:"Поэма атауындағы «құрыш» пен арналған қаланы еске түсір."}]},
+ {n:"3-деңгей: ОҚИҒАЛАР ТІЗБЕГІ", k:"Р", tasks:[
+  {t:"order", q:"Жароков шығармаларын жазылған жылы бойынша ретке қой (ескіден жаңаға қарай, әрқайсысын бір рет басыңдар):", items:["«Күн тіл қатты» (1934)","«Мұз тұтқыны» (1935)","«Тасқын» (1937)","«Жапанды орман жаңғыртты» (1949)","«Қырда туған құрыш» (1954)","«Құмдағы дауыл» (1958)"], w:"Дұрыс рет: 1934 → 1935 → 1937 → 1949 → 1954 → 1958.", h:"Ең алғашқысы 1934 жылы жазылған."}]},
+ {n:"4-деңгей: ЖАСЫРЫН КОД", k:"Ы", tasks:[
+  {t:"text", q:"Жұмбақ: темірден берік, отта шыңдалады, қырда туады. Поэма атауындағы сөз. Бұл не?", a:["құрыш"], w:"Жауабы — құрыш.", h:"5 әріп, «Қ» әрпінен басталады."},
+  {t:"text", q:"Әріптерді дұрыс қой: КОВРОЖА", a:["жароков"], w:"Жауабы — Жароков.", h:"Бұл — автордың тегі."},
+  {t:"text", q:"Есеп-код: «Қырда туған құрыш» поэмасы алғаш басылған жыл мен «Мұз тұтқыны» жазылған жыл арасында неше жыл өтті? (тек санын жаз)", a:["19","19 жыл"], w:"Поэма 1954 жылы басылды, «Мұз тұтқыны» 1935 жылы жазылды: 1954 − 1935 = 19.", h:"1954 − 1935 амалын орында."}]},
+ {n:"5-деңгей: СОҢҒЫ ҚҰПИЯ", k:"Ш", tasks:[
+  {t:"text", q:"Алдыңғы деңгейлерде жинаған әріптерден (Қ, Ұ, Р, Ы) поэма атауындағы негізгі сөзді құра. Жетпейтін соңғы әріпті өзің тап!", a:["құрыш"], w:"Жасырын сөз — ҚҰРЫШ!", h:"Соңғы әріп — «Ш»."}]}
+];
+/* ============ ӨЗГЕРТУ ОРНЫ СОҢЫ ============ */
+
+var $ = function(id){ return document.getElementById(id); };
+function el(t,c,x){ var e=document.createElement(t); if(c) e.className=c; if(x!=null) e.textContent=x; return e; }
+function shuffle(a){ for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+function lsGet(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+function lsSet(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
+
+/* ---- Көріну анимациясы ---- */
+var rvs = document.querySelectorAll(".rv");
+if ("IntersectionObserver" in window){
+  var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } }); },{threshold:.1});
+  rvs.forEach(function(n){ io.observe(n); });
+} else rvs.forEach(function(n){ n.classList.add("in"); });
+
+/* ---- Видео ---- */
+var vbox=$("vbox");
+function emptyBox(box,icon,title,sub,fn){
+  box.innerHTML=""; var d=el("div","empty"); d.appendChild(el("span",null,icon)); d.appendChild(el("b",null,title)); d.appendChild(el("div",null,sub)); d.onclick=fn; box.appendChild(d);
+}
+function showVideo(src){
+  vbox.innerHTML="";
+  var yt=src.match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/), n;
+  if(yt){ n=el("iframe"); n.src="https://www.youtube.com/embed/"+yt[1]; n.allowFullscreen=true; n.setAttribute("allow","fullscreen; picture-in-picture"); }
+  else { n=el("video"); n.src=src; n.controls=true; n.playsInline=true; }
+  vbox.appendChild(n);
+}
+function resetVideo(){ emptyBox(vbox,"▶","ВИДЕОНЫ ОСЫ ЖЕРГЕ ҚОСУ","YouTube сілтемесін немесе MP4 файлын қос",function(){ $("vf").click(); }); }
+$("vadd").onclick=function(){ var u=$("vurl").value.trim(); if(!u) return; showVideo(u); lsSet("zh-vurl",u); };
+$("vpick").onclick=function(){ $("vf").click(); };
+$("vf").onchange=function(e){ var f=e.target.files[0]; if(f) showVideo(URL.createObjectURL(f)); };
+$("vdel").onclick=function(){ lsSet("zh-vurl",""); $("vurl").value=""; resetVideo(); };
+$("vcap").textContent = lsGet("zh-vcap") || "";
+$("vcap").addEventListener("input",function(){ lsSet("zh-vcap",$("vcap").innerText); });
+var v0 = VIDEO_URL || lsGet("zh-vurl"); if(v0){ $("vurl").value=v0; showVideo(v0); } else resetVideo();
+
+/* ---- PDF презентация ---- */
+var pbox=$("pbox");
+function showPdf(u){
+  pbox.innerHTML=""; var f=el("iframe"); f.src=u; pbox.appendChild(f);
+  $("popen").href=u; $("popen").hidden=false;
+}
+function resetPdf(){ $("popen").hidden=true; emptyBox(pbox,"📄","ПРЕЗЕНТАЦИЯНЫ ОСЫ ЖЕРГЕ ҚОСУ","Canva-дан жүктеген PDF файлды таңдаңыз",function(){ $("pf").click(); }); }
+$("ppick").onclick=function(){ $("pf").click(); };
+$("pf").onchange=function(e){ var f=e.target.files[0]; if(f) showPdf(URL.createObjectURL(f)); };
+$("pdel").onclick=resetPdf;
+if(PDF_URL) showPdf(PDF_URL); else resetPdf();
+
+/* ---- Жалпы сұрақ функциялары ---- */
+function mcq(box,t,retry,cb){
+  var tries=0, done=false;
+  var os=shuffle(t.o.map(function(x,i){ return {x:x,ok:i===0}; }));
+  box.appendChild(el("div","q",t.q));
+  var why=el("div","why"); why.hidden=true;
+  var bs=os.map(function(o){
+    var b=el("button","opt",o.x);
+    b.onclick=function(){
+      if(done) return; tries++;
+      if(o.ok){ done=true; b.classList.add("ok"); why.textContent="Дұрыс! "+t.w; }
+      else { b.classList.add("bad"); b.disabled=true; why.textContent="Қате. "+t.w; if(!retry) done=true; }
+      why.hidden=false;
+      if(done){ bs.forEach(function(x,i){ x.disabled=true; if(os[i].ok) x.classList.add("ok"); }); cb(o.ok,tries); }
+    };
+    box.appendChild(b); return b;
+  });
+  box.appendChild(why);
+}
+function ordertask(box,t,cb){
+  box.appendChild(el("div","q",t.q));
+  var pick=[], tries=0, items=shuffle(t.items.slice());
+  var out=el("div","why","Таңдалған рет: —");
+  var bs=items.map(function(x){
+    var b=el("button","opt",x); b.dataset.x=x;
+    b.onclick=function(){
+      pick.push(x); b.disabled=true; b.textContent=pick.length+". "+x;
+      out.textContent="Таңдалған рет: "+pick.length+" / "+items.length;
+      if(pick.length===items.length){
+        tries++;
+        if(pick.join("|")===t.items.join("|")){ out.textContent="Дұрыс! "+t.w; cb(tries===1); }
+        else { out.textContent="Қате. "+t.w+" Қайта көр."; pick=[]; bs.forEach(function(y){ y.disabled=false; y.textContent=y.dataset.x; }); }
+      }
+    };
+    box.appendChild(b); return b;
+  });
+  box.appendChild(out);
+}
+function texttask(box,t,cb){
+  box.appendChild(el("div","q",t.q));
+  var inp=el("input","inp"); inp.type="text"; inp.placeholder="Жауабыңды жаз...";
+  var b=el("button","btn","Тексеру"), m=el("div","why"); m.hidden=true;
+  var tries=0, done=false;
+  function check(){
+    if(done) return; tries++;
+    if(t.a.indexOf(inp.value.trim().toLowerCase())>-1){ done=true; inp.disabled=b.disabled=true; m.textContent="Дұрыс! "+t.w; m.hidden=false; cb(tries===1); }
+    else { m.textContent="Қате. Тапсырманы қайта оқы немесе КЕҢЕС батырмасын бас."; m.hidden=false; }
+  }
+  b.onclick=check; inp.onkeydown=function(e){ if(e.key==="Enter") check(); };
+  box.appendChild(inp); box.appendChild(b); box.appendChild(m);
+}
+
+/* ---- Тест ---- */
+var ti=0, tsc=0, tb=$("tbody");
+function startTest(){ ti=0; tsc=0; showT(); }
+function showT(){
+  tb.innerHTML="";
+  var bar=el("div","bar"); var i=el("i"); i.style.width=(ti/TEST.length*100)+"%"; bar.appendChild(i); tb.appendChild(bar);
+  tb.appendChild(el("div","meta","Сұрақ "+(ti+1)+" / "+TEST.length+" · Ұпай: "+tsc));
+  mcq(tb,TEST[ti],false,function(ok){
+    if(ok) tsc++;
+    var n=el("button","btn",ti===TEST.length-1?"Нәтижені көру":"Келесі →");
+    n.onclick=function(){ ti++; ti<TEST.length?showT():endTest(); };
+    tb.appendChild(n);
+  });
+}
+function endTest(){
+  var pct=Math.round(tsc/TEST.length*100), best=Math.max(pct,parseInt(lsGet("zh-best")||"0",10)||0); lsSet("zh-best",String(best));
+  var msg=pct===100?"Тамаша! Сен поэманы өте жақсы білесің.":pct>=60?"Жақсы нәтиже! Аздап қана жетпейді.":"Поэманы қайта оқып, презентацияны тағы бір қарап шық.";
+  tb.innerHTML=""; var d=el("div"); d.style.textAlign="center";
+  d.appendChild(el("div","meta","Сенің нәтижең"));
+  d.appendChild(el("div","big",tsc+" / "+TEST.length+" · "+pct+"%"));
+  d.appendChild(el("p",null,msg)); d.appendChild(el("p","meta","Үздік нәтиже: "+best+"%"));
+  var r=el("button","btn","Қайта өту"); r.onclick=startTest; d.appendChild(r); tb.appendChild(d);
+}
+startTest();
+
+/* ---- Квест ---- */
+var MAX=0; QUEST.forEach(function(L){ MAX+=L.tasks.length*10; });
+var st=null; try{ st=JSON.parse(lsGet("zh-quest")||"null"); }catch(e){}
+if(!st||!st.done||st.done.length!==QUEST.length) st={lv:0,t:0,score:0,letters:[],done:QUEST.map(function(){return false;}),fin:false};
+function sv(){ lsSet("zh-quest",JSON.stringify(st)); }
+var qt=$("qtabs"), qb=$("qbody"), qs=$("qscore");
+function reach(){ var n=0; while(n<QUEST.length&&st.done[n]) n++; return n; }
+function renderQuest(){
+  qs.textContent="Ұпай: "+st.score+" / "+MAX+"  ·  Әріптер: "+(st.letters.join(" ")||"—");
+  qt.innerHTML=""; var u=reach();
+  QUEST.forEach(function(L,i){
+    var b=el("button","tab"+(i===st.lv?" on":""),(i>u?"🔒 ":"")+(i+1)+"-деңгей"); b.disabled=i>u;
+    b.onclick=function(){ st.lv=i; sv(); renderQuest(); }; qt.appendChild(b);
+  });
+  qb.innerHTML="";
+  if(st.fin){ endQuest(); return; }
+  var L=QUEST[st.lv]; qb.appendChild(el("h3",null,L.n));
+  if(st.done[st.lv]){ qb.appendChild(el("p","lead","Бұл деңгей өтілді ✔ Жинаған әріп: "+L.k)); return; }
+  runTask(L,Math.min(st.t,L.tasks.length-1));
+}
+function runTask(L,i){
+  var t=L.tasks[i], hint=false;
+  qb.appendChild(el("p","meta","Тапсырма "+(i+1)+" / "+L.tasks.length));
+  var area=el("div"); qb.appendChild(area);
+  var hb=el("button","btn alt","💡 Кеңес"), hx=el("div","why"); hx.hidden=true;
+  hb.onclick=function(){ hint=true; hx.hidden=false; hx.textContent="Кеңес: "+t.h; };
+  qb.appendChild(hb); qb.appendChild(hx);
+  function fin(first){
+    var pts=Math.max(0,(first?10:5)-(hint?2:0)); st.score+=pts; hb.hidden=true;
+    var last=i===L.tasks.length-1, nb=el("button","btn");
+    area.appendChild(el("div","why","+"+pts+" ұпай"));
+    if(!last){ st.t=i+1; nb.textContent="Келесі →"; }
+    else {
+      st.done[st.lv]=true; st.t=0;
+      if(L.k&&st.letters.indexOf(L.k)<0) st.letters.push(L.k);
+      area.appendChild(el("div","why","Деңгей өтілді! Жаңа әріп: "+L.k));
+      if(st.lv===QUEST.length-1){ st.fin=true; nb.textContent="Нәтижені көру"; }
+      else { st.lv++; nb.textContent="Келесі деңгей →"; }
+    }
+    sv(); nb.onclick=renderQuest; area.appendChild(nb);
+  }
+  if(t.t==="mcq") mcq(area,t,true,function(ok,tries){ fin(tries===1); });
+  else if(t.t==="order") ordertask(area,t,fin);
+  else texttask(area,t,fin);
+}
+function endQuest(){
+  var pct=Math.round(st.score/MAX*100);
+  var msg=pct>=85?"Құпия ашылды! Сен нағыз зерттеуші екенсің.":pct>=50?"Жақсы нәтиже! Құпияны аштың.":"Құпияны аштың, бірақ кеңес пен қайталау көмектесер еді.";
+  var d=el("div"); d.style.textAlign="center";
+  d.appendChild(el("div","meta","Жасырын сөз: ҚҰРЫШ"));
+  d.appendChild(el("div","big",st.score+" / "+MAX+" · "+pct+"%"));
+  d.appendChild(el("p",null,msg));
+  var r=el("button","btn","Қайта ойнау");
+  r.onclick=function(){ st={lv:0,t:0,score:0,letters:[],done:QUEST.map(function(){return false;}),fin:false}; sv(); renderQuest(); };
+  d.appendChild(r); qb.appendChild(d);
+}
+renderQuest();
+</script>
+</body>
+</html>
